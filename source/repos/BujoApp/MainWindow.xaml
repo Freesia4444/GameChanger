@@ -1,0 +1,110 @@
+﻿<Window x:Class="BujoApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="GameChanger" Height="680" Width="1100"
+        WindowStartupLocation="CenterScreen"
+        Background="#fff8fb">
+
+    <Window.Resources>
+        <Style x:Key="NavButton" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#c06090"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Padding" Value="12,10"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" Background="{TemplateBinding Background}"
+                                CornerRadius="14" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#fde0ee"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="NavButtonActive" TargetType="Button" BasedOn="{StaticResource NavButton}">
+            <Setter Property="Background" Value="#fde0ee"/>
+            <Setter Property="Foreground" Value="#d63f7a"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Sol Panel -->
+        <Border Grid.Column="0" Background="#fff0f6"
+                BorderBrush="#fcd0e4" BorderThickness="0,0,1.5,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Logo -->
+                <StackPanel Grid.Row="0" Margin="20,20,20,16">
+                    <TextBlock Text="GameChanger"
+                               FontSize="17" FontWeight="Bold"
+                               Foreground="#d63f7a"
+                               FontFamily="Segoe UI"/>
+                    <TextBlock Text="BULLET JOURNAL"
+                               FontSize="9" FontWeight="Bold"
+                               Foreground="#f090b8"
+                               />
+                </StackPanel>
+
+                <!-- Nav Butonları -->
+                <StackPanel Grid.Row="1" Margin="10,0">
+                    <Button x:Name="BtnDashboard" Content="🏠  ana sayfa"
+                            Style="{StaticResource NavButtonActive}"
+                            Click="NavButton_Click" Tag="Dashboard"/>
+                    <Button x:Name="BtnCalendar" Content="📅  takvim"
+                            Style="{StaticResource NavButton}"
+                            Click="NavButton_Click" Tag="Calendar"/>
+                    <Button x:Name="BtnTasks" Content="✅  görevler"
+                            Style="{StaticResource NavButton}"
+                            Click="NavButton_Click" Tag="Tasks"/>
+                    <Button x:Name="BtnMood" Content="🌙  mood"
+                            Style="{StaticResource NavButton}"
+                            Click="NavButton_Click" Tag="Mood"/>
+                    <Button x:Name="BtnWater" Content="💧  su takibi"
+                            Style="{StaticResource NavButton}"
+                            Click="NavButton_Click" Tag="Water"/>
+                    <Button x:Name="BtnSavings" Content="🪙  birikim"
+                            Style="{StaticResource NavButton}"
+                            Click="NavButton_Click" Tag="Savings"/>
+                </StackPanel>
+
+                <!-- Streak kutusu -->
+                <Border Grid.Row="2" Margin="14,0,14,20"
+        Background="#fde0ee" CornerRadius="14" Padding="12">
+                    <StackPanel HorizontalAlignment="Center">
+                        <TextBlock x:Name="StreakText" Text="🔥 0" FontSize="26" FontWeight="Bold"
+                   Foreground="#d63f7a" HorizontalAlignment="Center"/>
+                        <TextBlock Text="GÜN SERİSİ" FontSize="9" FontWeight="Bold"
+                   Foreground="#f090b8" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- Sağ İçerik -->
+        <Frame x:Name="MainFrame" Grid.Column="1"
+               NavigationUIVisibility="Hidden"
+               Background="#fff8fb"/>
+    </Grid>
+</Window>

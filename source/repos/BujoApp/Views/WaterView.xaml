@@ -1,0 +1,235 @@
+﻿<Page x:Class="BujoApp.Views.WaterView"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="#fff8fb">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="16"/>
+            <ColumnDefinition Width="300"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Sol: Günlük Takip -->
+        <Border Grid.Column="0" Background="White" CornerRadius="20"
+                BorderBrush="#b8d8f8" BorderThickness="1.5" Margin="24,24,0,24">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Başlık -->
+                <Border Grid.Row="0" Padding="20,16,20,12">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="su takibi" FontSize="22"
+                                       FontWeight="Bold" Foreground="#4090e8"/>
+                            <TextBlock x:Name="DateText" FontSize="12"
+                                       Foreground="#aaa" Margin="0,2,0,0"/>
+                        </StackPanel>
+                        <Border Grid.Column="1" Background="#e8f4ff"
+                                CornerRadius="14" Padding="14,8">
+                            <StackPanel HorizontalAlignment="Center">
+                                <TextBlock x:Name="BigCount" Text="0"
+                                           FontSize="32" FontWeight="Bold"
+                                           Foreground="#4090e8"
+                                           HorizontalAlignment="Center"/>
+                                <TextBlock Text="/ 8 bardak" FontSize="11"
+                                           Foreground="#aaa"
+                                           HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <!-- Progress -->
+                <Border Grid.Row="1" Padding="20,0,20,16">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,6">
+                            <TextBlock Text="günlük ilerleme"
+                                       FontSize="11" Foreground="#aaa"/>
+                            <TextBlock x:Name="ProgressPct" Text="0%"
+                                       FontSize="11" Foreground="#4090e8"
+                                       HorizontalAlignment="Right"/>
+                        </Grid>
+                        <Border Background="#f0f0f0" CornerRadius="4" Height="10">
+                            <Border x:Name="WaterProgressBar"
+                                    Background="#4090e8" CornerRadius="4"
+                                    HorizontalAlignment="Left" Width="0"/>
+                        </Border>
+                        <TextBlock x:Name="StatusText"
+                                   Text="Bugün henüz su içmedin, hadi başla! 💧"
+                                   FontSize="12" Foreground="#aaa"
+                                   Margin="0,8,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Bardak görseli grid -->
+                <ScrollViewer Grid.Row="2" Padding="20,0,20,20"
+                              VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <TextBlock Text="BARDAKLAR" FontSize="10"
+                                   FontWeight="Bold" Foreground="#aaa"
+                                   Margin="0,0,0,12"/>
+                        <WrapPanel x:Name="CupPanel"/>
+
+                        <TextBlock Text="GEÇMİŞ KAYITLAR" FontSize="10"
+                                   FontWeight="Bold" Foreground="#aaa"
+                                   Margin="0,20,0,12"/>
+                        <StackPanel x:Name="HistoryPanel"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+        </Border>
+
+        <!-- Sağ Panel -->
+        <Border Grid.Column="2" Background="White" CornerRadius="20"
+                BorderBrush="#b8d8f8" BorderThickness="1.5"
+                Margin="0,24,24,24" Padding="20">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock Text="su ekle 💧" FontSize="18"
+                               FontWeight="Bold" Foreground="#4090e8"
+                               Margin="0,0,0,20"/>
+
+                    <!-- Büyük su göstergesi -->
+                    <Border Background="#e8f4ff" CornerRadius="16"
+                            Padding="20" Margin="0,0,0,20">
+                        <StackPanel HorizontalAlignment="Center">
+                            <TextBlock Text="💧" FontSize="48"
+                                       HorizontalAlignment="Center"/>
+                            <TextBlock x:Name="WaterStatusLabel"
+                                       Text="içmeye başla!"
+                                       FontSize="13" FontWeight="SemiBold"
+                                       Foreground="#4090e8"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,8,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Hızlı ekle butonları -->
+                    <TextBlock Text="hızlı ekle" FontSize="11"
+                               FontWeight="Bold" Foreground="#888"
+                               Margin="0,0,0,10"/>
+                    <WrapPanel Margin="0,0,0,16">
+                        <Button Content="1 bardak" Tag="1" Click="QuickAdd_Click"
+                                Margin="0,0,8,8" Padding="12,8"
+                                Background="#e8f4ff" Foreground="#4090e8"
+                                BorderThickness="0" Cursor="Hand"
+                                FontSize="13" FontWeight="SemiBold">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}"
+                                            CornerRadius="12" Padding="{TemplateBinding Padding}">
+                                        <ContentPresenter/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+                        <Button Content="2 bardak" Tag="2" Click="QuickAdd_Click"
+                                Margin="0,0,8,8" Padding="12,8"
+                                Background="#e8f4ff" Foreground="#4090e8"
+                                BorderThickness="0" Cursor="Hand"
+                                FontSize="13" FontWeight="SemiBold">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}"
+                                            CornerRadius="12" Padding="{TemplateBinding Padding}">
+                                        <ContentPresenter/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+                        <Button Content="3 bardak" Tag="3" Click="QuickAdd_Click"
+                                Margin="0,0,8,8" Padding="12,8"
+                                Background="#e8f4ff" Foreground="#4090e8"
+                                BorderThickness="0" Cursor="Hand"
+                                FontSize="13" FontWeight="SemiBold">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}"
+                                            CornerRadius="12" Padding="{TemplateBinding Padding}">
+                                        <ContentPresenter/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+                    </WrapPanel>
+
+                    <!-- Manuel giriş -->
+                    <TextBlock Text="miktar (ml)" FontSize="11"
+                               FontWeight="Bold" Foreground="#888"
+                               Margin="0,0,0,6"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                        <TextBox x:Name="WaterAmountInput" Width="140"
+                                 Padding="10,8" BorderBrush="#b8d8f8"
+                                 BorderThickness="1.5" FontSize="13"
+                                 Foreground="#1a0810" Background="#fff8fb"
+                                 Margin="0,0,8,0"/>
+                        <Button Content="ekle" Click="AddCustomWater_Click"
+                                Padding="16,8" Background="#4090e8"
+                                Foreground="White" BorderThickness="0"
+                                Cursor="Hand" FontSize="13" FontWeight="Bold">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}"
+                                            CornerRadius="12" Padding="{TemplateBinding Padding}">
+                                        <ContentPresenter/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+                    </StackPanel>
+
+                    <!-- Günlük hedef -->
+                    <TextBlock Text="günlük hedef (bardak)" FontSize="11"
+                               FontWeight="Bold" Foreground="#888"
+                               Margin="0,0,0,6"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                        <TextBox x:Name="GoalInput" Width="140"
+                                 Padding="10,8" BorderBrush="#b8d8f8"
+                                 BorderThickness="1.5" FontSize="13"
+                                 Foreground="#1a0810" Background="#fff8fb"
+                                 Text="8" Margin="0,0,8,0"/>
+                        <Button Content="ayarla" Click="SetGoal_Click"
+                                Padding="16,8" Background="#fde0ee"
+                                Foreground="#d63f7a" BorderThickness="0"
+                                Cursor="Hand" FontSize="13" FontWeight="Bold">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}"
+                                            CornerRadius="12" Padding="{TemplateBinding Padding}">
+                                        <ContentPresenter/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+                    </StackPanel>
+
+                    <!-- Sıfırla -->
+                    <Button Content="günü sıfırla" Click="Reset_Click"
+                            Padding="0,12" Background="#f0f0f0"
+                            Foreground="#888" BorderThickness="0"
+                            Cursor="Hand" FontSize="13"
+                            HorizontalAlignment="Stretch">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="{TemplateBinding Background}"
+                                        CornerRadius="12" Padding="{TemplateBinding Padding}">
+                                    <ContentPresenter HorizontalAlignment="Center"/>
+                                </Border>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</Page>

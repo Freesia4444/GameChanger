@@ -1,0 +1,276 @@
+﻿<Page x:Class="BujoApp.Views.MoodView"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="#fff8fb">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="16"/>
+            <ColumnDefinition Width="300"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Sol: Mood Geçmişi -->
+        <Border Grid.Column="0" Background="White" CornerRadius="20"
+                BorderBrush="#fcd0e4" BorderThickness="1.5" Margin="24,24,0,24">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Başlık -->
+                <Border Grid.Row="0" Padding="20,16,20,12">
+                    <StackPanel>
+                        <TextBlock Text="mood tracker" FontSize="22"
+                                   FontWeight="Bold" Foreground="#d63f7a"/>
+                        <TextBlock Text="duygularını takip et 🌸"
+                                   FontSize="12" Foreground="#aaa" Margin="0,2,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Bu haftanın özeti -->
+                <Border Grid.Row="1" Padding="20,0,20,16">
+                    <Border Background="#fff0f6" CornerRadius="14" Padding="14,12">
+                        <StackPanel>
+                            <TextBlock Text="BU HAFTA" FontSize="10"
+                                       FontWeight="Bold" Foreground="#d63f7a"
+                                       Margin="0,0,0,10"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" HorizontalAlignment="Center">
+                                    <TextBlock Text="Pzt" FontSize="10" Foreground="#aaa" HorizontalAlignment="Center"/>
+                                    <TextBlock x:Name="DayMon" Text="·" FontSize="20" HorizontalAlignment="Center"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" HorizontalAlignment="Center">
+                                    <TextBlock Text="Sal" FontSize="10" Foreground="#aaa" HorizontalAlignment="Center"/>
+                                    <TextBlock x:Name="DayTue" Text="·" FontSize="20" HorizontalAlignment="Center"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="2" HorizontalAlignment="Center">
+                                    <TextBlock Text="Çar" FontSize="10" Foreground="#aaa" HorizontalAlignment="Center"/>
+                                    <TextBlock x:Name="DayWed" Text="·" FontSize="20" HorizontalAlignment="Center"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="3" HorizontalAlignment="Center">
+                                    <TextBlock Text="Per" FontSize="10" Foreground="#aaa" HorizontalAlignment="Center"/>
+                                    <TextBlock x:Name="DayThu" Text="·" FontSize="20" HorizontalAlignment="Center"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="4" HorizontalAlignment="Center">
+                                    <TextBlock Text="Cum" FontSize="10" Foreground="#aaa" HorizontalAlignment="Center"/>
+                                    <TextBlock x:Name="DayFri" Text="·" FontSize="20" HorizontalAlignment="Center"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="5" HorizontalAlignment="Center">
+                                    <TextBlock Text="Cmt" FontSize="10" Foreground="#aaa" HorizontalAlignment="Center"/>
+                                    <TextBlock x:Name="DaySat" Text="·" FontSize="20" HorizontalAlignment="Center"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="6" HorizontalAlignment="Center">
+                                    <TextBlock Text="Paz" FontSize="10" Foreground="#aaa" HorizontalAlignment="Center"/>
+                                    <TextBlock x:Name="DaySun" Text="·" FontSize="20" HorizontalAlignment="Center"/>
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </Border>
+
+                <!-- Mood Geçmişi -->
+                <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto"
+                              Padding="20,0,20,20">
+                    <StackPanel x:Name="MoodHistoryPanel"/>
+                </ScrollViewer>
+            </Grid>
+        </Border>
+
+        <!-- Sağ: Mood Seç -->
+        <Border Grid.Column="2" Background="White" CornerRadius="20"
+                BorderBrush="#fcd0e4" BorderThickness="1.5"
+                Margin="0,24,24,24" Padding="20">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock Text="bugün nasılsın?" FontSize="18"
+                               FontWeight="Bold" Foreground="#d63f7a"
+                               Margin="0,0,0,6"/>
+                    <TextBlock x:Name="TodayDateText" FontSize="12"
+                               Foreground="#aaa" Margin="0,0,0,20"/>
+
+                    <!-- Büyük emoji gösterge -->
+                    <Border Background="#fff0f6" CornerRadius="16"
+                            Padding="20" Margin="0,0,0,20">
+                        <StackPanel HorizontalAlignment="Center">
+                            <TextBlock x:Name="BigEmoji" Text="🌸"
+                                       FontSize="52" HorizontalAlignment="Center"/>
+                            <TextBlock x:Name="BigMoodLabel" Text="nasıl hissediyorsun?"
+                                       FontSize="13" Foreground="#d63f7a"
+                                       HorizontalAlignment="Center" Margin="0,8,0,0"
+                                       FontWeight="SemiBold"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Mood seçenekleri -->
+                    <TextBlock Text="bir mood seç" FontSize="11"
+                               FontWeight="Bold" Foreground="#888"
+                               Margin="0,0,0,10"/>
+
+                    <WrapPanel>
+                        <Button Tag="😊|mutlu|#fde0ee|#d63f7a" Click="MoodBtn_Click"
+                                Content="😊 mutlu" Margin="0,0,8,8"
+                                Padding="12,8" Background="#fde0ee" Foreground="#d63f7a"
+                                BorderThickness="0" Cursor="Hand" FontSize="13" FontWeight="SemiBold">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}" CornerRadius="12" Padding="{TemplateBinding Padding}">
+                                        <ContentPresenter/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+                        <Button Tag="😄|neşeli|#fff8e8|#e8a020" Click="MoodBtn_Click"
+                                Content="😄 neşeli" Margin="0,0,8,8"
+                                Padding="12,8" Background="#fff8e8" Foreground="#e8a020"
+                                BorderThickness="0" Cursor="Hand" FontSize="13" FontWeight="SemiBold">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}" CornerRadius="12" Padding="{TemplateBinding Padding}">
+                                        <ContentPresenter/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+                        <Button Tag="😐|sakin|#f0f0f0|#888888" Click="MoodBtn_Click"
+                                Content="😐 sakin" Margin="0,0,8,8"
+                                Padding="12,8" Background="#f0f0f0" Foreground="#888"
+                                BorderThickness="0" Cursor="Hand" FontSize="13" FontWeight="SemiBold">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}" CornerRadius="12" Padding="{TemplateBinding Padding}">
+                                        <ContentPresenter/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+                        <Button Tag="😴|yorgun|#e8f4ff|#4090e8" Click="MoodBtn_Click"
+                                Content="😴 yorgun" Margin="0,0,8,8"
+                                Padding="12,8" Background="#e8f4ff" Foreground="#4090e8"
+                                BorderThickness="0" Cursor="Hand" FontSize="13" FontWeight="SemiBold">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}" CornerRadius="12" Padding="{TemplateBinding Padding}">
+                                        <ContentPresenter/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+                        <Button Tag="😔|üzgün|#f0e8ff|#8040c0" Click="MoodBtn_Click"
+                                Content="😔 üzgün" Margin="0,0,8,8"
+                                Padding="12,8" Background="#f0e8ff" Foreground="#8040c0"
+                                BorderThickness="0" Cursor="Hand" FontSize="13" FontWeight="SemiBold">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}" CornerRadius="12" Padding="{TemplateBinding Padding}">
+                                        <ContentPresenter/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+                        <Button Tag="😤|sinirli|#fff0f0|#e04040" Click="MoodBtn_Click"
+                                Content="😤 sinirli" Margin="0,0,8,8"
+                                Padding="12,8" Background="#fff0f0" Foreground="#e04040"
+                                BorderThickness="0" Cursor="Hand" FontSize="13" FontWeight="SemiBold">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}" CornerRadius="12" Padding="{TemplateBinding Padding}">
+                                        <ContentPresenter/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+                        <Button Tag="😰|stresli|#fff8e8|#c08000" Click="MoodBtn_Click"
+                                Content="😰 stresli" Margin="0,0,8,8"
+                                Padding="12,8" Background="#fff8e8" Foreground="#c08000"
+                                BorderThickness="0" Cursor="Hand" FontSize="13" FontWeight="SemiBold">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}" CornerRadius="12" Padding="{TemplateBinding Padding}">
+                                        <ContentPresenter/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+                        <Button Tag="🥰|aşık|#fde0ee|#e060a0" Click="MoodBtn_Click"
+                                Content="🥰 aşık" Margin="0,0,8,8"
+                                Padding="12,8" Background="#fde0ee" Foreground="#e060a0"
+                                BorderThickness="0" Cursor="Hand" FontSize="13" FontWeight="SemiBold">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}" CornerRadius="12" Padding="{TemplateBinding Padding}">
+                                        <ContentPresenter/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+                        <Button Tag="🤩|heyecanlı|#f0fff4|#30b060" Click="MoodBtn_Click"
+                                Content="🤩 heyecanlı" Margin="0,0,8,8"
+                                Padding="12,8" Background="#f0fff4" Foreground="#30b060"
+                                BorderThickness="0" Cursor="Hand" FontSize="13" FontWeight="SemiBold">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}" CornerRadius="12" Padding="{TemplateBinding Padding}">
+                                        <ContentPresenter/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+                        <Button Tag="😌|huzurlu|#e8f4ff|#2060a0" Click="MoodBtn_Click"
+                                Content="😌 huzurlu" Margin="0,0,8,8"
+                                Padding="12,8" Background="#e8f4ff" Foreground="#2060a0"
+                                BorderThickness="0" Cursor="Hand" FontSize="13" FontWeight="SemiBold">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}" CornerRadius="12" Padding="{TemplateBinding Padding}">
+                                        <ContentPresenter/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+                    </WrapPanel>
+
+                    <!-- Not ekle -->
+                    <TextBlock Text="not ekle (isteğe bağlı)" FontSize="11"
+                               FontWeight="Bold" Foreground="#888"
+                               Margin="0,16,0,6"/>
+                    <TextBox x:Name="MoodNoteInput" Padding="10,8"
+                             BorderBrush="#fcd0e4" BorderThickness="1.5"
+                             FontSize="13" Foreground="#1a0810"
+                             Background="#fff8fb" Height="80"
+                             TextWrapping="Wrap" AcceptsReturn="True"
+                             VerticalScrollBarVisibility="Auto"/>
+
+                    <!-- Kaydet -->
+                    <Button Content="🌸  mood'u kaydet" Click="SaveMood_Click"
+                            Margin="0,16,0,0" Padding="0,14"
+                            Background="#d63f7a" Foreground="White"
+                            BorderThickness="0" Cursor="Hand"
+                            FontSize="14" FontWeight="Bold"
+                            HorizontalAlignment="Stretch">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="{TemplateBinding Background}"
+                                        CornerRadius="14" Padding="{TemplateBinding Padding}">
+                                    <ContentPresenter HorizontalAlignment="Center"/>
+                                </Border>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</Page>

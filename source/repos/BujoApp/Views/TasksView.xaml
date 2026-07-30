@@ -1,0 +1,217 @@
+﻿<Page x:Class="BujoApp.Views.TasksView"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="#fff8fb">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="16"/>
+            <ColumnDefinition Width="320"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Sol: Görev Listesi -->
+        <Border Grid.Column="0" Background="White" CornerRadius="20"
+                BorderBrush="#fcd0e4" BorderThickness="1.5" Margin="24,24,0,24">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Başlık -->
+                <Border Grid.Row="0" Padding="20,16,20,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="görevler" FontSize="22"
+                                       FontWeight="Bold" Foreground="#d63f7a"/>
+                            <TextBlock x:Name="TaskCountText" Text="0 görev"
+                                       FontSize="12" Foreground="#aaa" Margin="0,2,0,0"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal">
+                            <Border Background="#fde0ee" CornerRadius="10" Padding="10,6" Margin="0,0,8,0" Cursor="Hand">
+                                <TextBlock x:Name="FilterAll" Text="tümü"
+                                           FontSize="12" FontWeight="Bold"
+                                           Foreground="#d63f7a"/>
+                            </Border>
+                            <Border Background="#f0f0f0" CornerRadius="10" Padding="10,6" Margin="0,0,8,0" Cursor="Hand">
+                                <TextBlock x:Name="FilterActive" Text="bekleyen"
+                                           FontSize="12" FontWeight="Bold" Foreground="#888"/>
+                            </Border>
+                            <Border Background="#f0fff4" CornerRadius="10" Padding="10,6" Cursor="Hand">
+                                <TextBlock x:Name="FilterDone" Text="tamamlanan"
+                                           FontSize="12" FontWeight="Bold" Foreground="#30b060"/>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- İlerleme -->
+                <Border Grid.Row="1" Padding="20,12,20,12">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,6">
+                            <TextBlock Text="günlük ilerleme"
+                                       FontSize="11" Foreground="#aaa"/>
+                            <TextBlock x:Name="ProgressText" Text="0%"
+                                       FontSize="11" Foreground="#d63f7a"
+                                       HorizontalAlignment="Right"/>
+                        </Grid>
+                        <Border Background="#f0f0f0" CornerRadius="4" Height="8">
+                            <Border x:Name="ProgressBar" Background="#d63f7a"
+                                    CornerRadius="4" HorizontalAlignment="Left" Width="0"/>
+                        </Border>
+                    </StackPanel>
+                </Border>
+
+                <!-- Görev Listesi -->
+                <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto"
+                              Padding="20,0,20,20">
+                    <StackPanel x:Name="TaskListPanel"/>
+                </ScrollViewer>
+            </Grid>
+        </Border>
+
+        <!-- Sağ: Görev Ekle Paneli -->
+        <Border Grid.Column="2" Background="White" CornerRadius="20"
+                BorderBrush="#fcd0e4" BorderThickness="1.5" Margin="0,24,24,24"
+                Padding="20">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock Text="yeni görev ekle" FontSize="18"
+                               FontWeight="Bold" Foreground="#d63f7a"
+                               Margin="0,0,0,20"/>
+
+                    <!-- Görev adı -->
+                    <TextBlock Text="görev adı" FontSize="11" FontWeight="Bold"
+                               Foreground="#888" Margin="0,0,0,6"/>
+                    <TextBox x:Name="TaskNameInput" Padding="10,8"
+                             BorderBrush="#fcd0e4" BorderThickness="1.5"
+                             FontSize="13" Foreground="#1a0810"
+                             Background="#fff8fb"/>
+
+                    <!-- Açıklama -->
+                    <TextBlock Text="açıklama (isteğe bağlı)" FontSize="11"
+                               FontWeight="Bold" Foreground="#888"
+                               Margin="0,14,0,6"/>
+                    <TextBox x:Name="TaskDescInput" Padding="10,8"
+                             BorderBrush="#fcd0e4" BorderThickness="1.5"
+                             FontSize="13" Foreground="#1a0810"
+                             Background="#fff8fb" Height="70"
+                             TextWrapping="Wrap" AcceptsReturn="True"
+                             VerticalScrollBarVisibility="Auto"/>
+
+                    <!-- Kategori -->
+                    <TextBlock Text="kategori" FontSize="11" FontWeight="Bold"
+                               Foreground="#888" Margin="0,14,0,6"/>
+                    <ComboBox x:Name="CategoryCombo" Padding="10,8"
+                              BorderBrush="#fcd0e4" FontSize="13"
+                              Background="#fff8fb">
+                        <ComboBoxItem Content="🌸 kişisel" IsSelected="True"/>
+                        <ComboBoxItem Content="💼 iş"/>
+                        <ComboBoxItem Content="📚 eğitim"/>
+                        <ComboBoxItem Content="🏃 sağlık"/>
+                        <ComboBoxItem Content="🛒 alışveriş"/>
+                        <ComboBoxItem Content="🏠 ev"/>
+                        <ComboBoxItem Content="💰 finans"/>
+                        <ComboBoxItem Content="🎯 hedef"/>
+                    </ComboBox>
+
+                    <!-- Öncelik -->
+                    <TextBlock Text="öncelik" FontSize="11" FontWeight="Bold"
+                               Foreground="#888" Margin="0,14,0,8"/>
+                    <StackPanel Orientation="Horizontal">
+                        <RadioButton x:Name="PrioLow" Content="düşük"
+                                     GroupName="Priority" IsChecked="True"
+                                     Foreground="#30b060" FontSize="12"
+                                     Margin="0,0,12,0"/>
+                        <RadioButton x:Name="PrioMid" Content="orta"
+                                     GroupName="Priority"
+                                     Foreground="#e8a020" FontSize="12"
+                                     Margin="0,0,12,0"/>
+                        <RadioButton x:Name="PrioHigh" Content="yüksek"
+                                     GroupName="Priority"
+                                     Foreground="#e04040" FontSize="12"/>
+                    </StackPanel>
+
+                    <!-- Tarih -->
+                    <TextBlock Text="son tarih" FontSize="11" FontWeight="Bold"
+                               Foreground="#888" Margin="0,14,0,6"/>
+                    <DatePicker x:Name="DueDatePicker"
+                                BorderBrush="#fcd0e4"
+                                FontSize="13" Background="#fff8fb"/>
+
+                    <!-- Ay seçimi -->
+                    <TextBlock Text="ay" FontSize="11" FontWeight="Bold"
+                               Foreground="#888" Margin="0,14,0,6"/>
+                    <ComboBox x:Name="MonthCombo" Padding="10,8"
+                              BorderBrush="#fcd0e4" FontSize="13"
+                              Background="#fff8fb">
+                        <ComboBoxItem Content="Ocak"/>
+                        <ComboBoxItem Content="Şubat"/>
+                        <ComboBoxItem Content="Mart"/>
+                        <ComboBoxItem Content="Nisan" IsSelected="True"/>
+                        <ComboBoxItem Content="Mayıs"/>
+                        <ComboBoxItem Content="Haziran"/>
+                        <ComboBoxItem Content="Temmuz"/>
+                        <ComboBoxItem Content="Ağustos"/>
+                        <ComboBoxItem Content="Eylül"/>
+                        <ComboBoxItem Content="Ekim"/>
+                        <ComboBoxItem Content="Kasım"/>
+                        <ComboBoxItem Content="Aralık"/>
+                    </ComboBox>
+
+                    <!-- Tekrar -->
+                    <TextBlock Text="tekrar" FontSize="11" FontWeight="Bold"
+                               Foreground="#888" Margin="0,14,0,6"/>
+                    <ComboBox x:Name="RepeatCombo" Padding="10,8"
+                              BorderBrush="#fcd0e4" FontSize="13"
+                              Background="#fff8fb">
+                        <ComboBoxItem Content="tekrar yok" IsSelected="True"/>
+                        <ComboBoxItem Content="her gün"/>
+                        <ComboBoxItem Content="her hafta"/>
+                        <ComboBoxItem Content="her ay"/>
+                    </ComboBox>
+
+                    <!-- Ekle Butonu -->
+                    <Button Content="✅  görevi ekle" Click="AddTask_Click"
+                            Margin="0,20,0,0" Padding="0,14"
+                            Background="#d63f7a" Foreground="White"
+                            BorderThickness="0" Cursor="Hand"
+                            FontSize="14" FontWeight="Bold"
+                            HorizontalAlignment="Stretch">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="{TemplateBinding Background}"
+                                        CornerRadius="14" Padding="{TemplateBinding Padding}">
+                                    <ContentPresenter HorizontalAlignment="Center"/>
+                                </Border>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+
+                    <!-- Temizle -->
+                    <Button Content="tümünü temizle" Click="ClearAll_Click"
+                            Margin="0,8,0,0" Padding="0,10"
+                            Background="#f0f0f0" Foreground="#888"
+                            BorderThickness="0" Cursor="Hand"
+                            FontSize="12" HorizontalAlignment="Stretch">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="{TemplateBinding Background}"
+                                        CornerRadius="14" Padding="{TemplateBinding Padding}">
+                                    <ContentPresenter HorizontalAlignment="Center"/>
+                                </Border>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</Page>
